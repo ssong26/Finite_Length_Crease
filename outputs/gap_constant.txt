@@ -1,0 +1,15 @@
+div D=0 True
+Euler x True
+Euler z True
+a Lap W=pi True
+traction x True
+traction z True
+W_z True
+surface True
+r=0.4191: pairing(D,S)=-1.000000000000  c0 numeric -0.007078869776 formula -0.007078869776
+r=0.45: pairing(D,S)=-1.000000000000  c0 numeric -0.031405729018 formula -0.031405729018
+r=0.5: pairing(D,S)=-1.000000000000  c0 numeric -0.038976720757 formula -0.038976720757
+r=0.578: pairing(D,S)=-1.000000000000  c0 numeric -0.032655235534 formula -0.032655235534
+c0 = (r - 1)*(r + 1)*(r**2 + 2*r - 1)/(2*pi*(r**3 + r**2 + 3*r - 1)**2)
+pairing (D,S) = -1
+PASS

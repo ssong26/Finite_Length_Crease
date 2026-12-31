@@ -1,0 +1,22 @@
+ok   export_map: elements 22 7 7
+ok   energy_0.18161: PASS
+ok   smooth_surface: PASS
+ok   surface: PASS
+ok   energy_second: RESULT E* <= -0.4613 : A_3 > 0.18
+ok   gap_constant: PASS
+ok   unit_test: checks 7200 violations 0, largest error/bound 0.926
+ok   fd_check_0: R=3      Th=1.1 y=40   |J-1|=0.000  det Dpsi* -1 = -1.9e-12   det DM - J1 = +3.2e-12  density(FD) -0.00566416  formula -0.00566416
+ok   fd_check_1: R=12     Th=0.8 y=9    |J-1|=0.000  det Dpsi* -1 = -4.1e-12   det DM - J1 = -2.0e-10  density(FD) 0.02457534  formula 0.02457534
+ok   fd_check_2: R=170    Th=0.9 y=16   |J-1|=0.000  det Dpsi* -1 = +2.7e-12   det DM - J1 = +1.3e-12  density(FD) 0.00000070  formula 0.00000070
+ok   fd_check_3: R=1.4    Th=0.3 y=21   |J-1|=0.001  det Dpsi* -1 = -3.3e-12   det DM - J1 = +3.9e-11  density(FD) -0.01604401  formula -0.01604401
+ok   axis_jump: max |U_y|,|W_y| coefficient at y=0: [0.027650577789248468, 0.0075796366969780316]
+ok   y_mollification: axis map, beta=.5, y-knot 12, R=.008, Th=1.4, k=8: J(y+)-J(y-)=+1.4e-10
+ok   log_coefficient: S2 by differences 0.09069629658853273
+ALL CHECKS PASSED
+--- programs changed later were rerun separately ---
+ok   export_map: PASS
+ok   energy_0.18161: PASS
+ok   surface: PASS
+ok   gap_constant: PASS
+ok   log_coefficient: PASS
+ok   unit_test: checks 10964 violations 0, largest error/bound 1

@@ -1,0 +1,2 @@
+R=0.012  Th=0.6 y=7    |J-1|=0.010  det Dpsi* -1 = -1.7e-10   det DM - J1 = -3.5e-11  density(FD) -0.19782562  formula -0.19782562
+R=3      Th=1.1 y=40   |J-1|=0.000  det Dpsi* -1 = -1.9e-12   det DM - J1 = +3.2e-12  density(FD) -0.00566416  formula -0.00566416

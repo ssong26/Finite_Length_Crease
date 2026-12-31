@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\id}{\mathrm{id}}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+
+\title{A finite-length crease and a lower bound for the three-dimensional folding constant of a compressed neo-Hookean half-space}
+\author{Siyuan Song\\[2pt]
+\small Providence, RI 02906, USA\\
+\small\href{mailto:songsiyuanxjtu@gmail.com}{\texttt{songsiyuanxjtu@gmail.com}}}
+\date{}
+\begin{document}\maketitle\sloppy
+
+\begin{abstract}
+Let $A_d$ be the constant that decides when a homogeneous incompressible neo-Hookean half-space in dimension $d$, compressed equally in all directions parallel to its free surface, first has a localized deformation of lower energy: this happens exactly for common stretches below $A_d^{1/(2d)}$. Extruding a planar crease gives $A_3\ge A_2$, and it is not known whether the two constants are equal. We prove, with computer assistance, that $A_3>0.1816$, so that the compressed half-space is energetically unstable at every equibiaxial stretch up to $0.7525$. The test deformation is a single crease of finite length, given by explicit splines and corrected so that it preserves volume exactly. The best proved lower bound for $A_2$ known to us is $0.1756$. Hence $A_3>A_2$ would follow, without any condition, from an upper bound $0.6527$ for the critical plane-strain stretch, whose numerical value is about $0.6475$. The proved upper bound is $0.76$, so this does not decide the question. We also prove $A_3>A_2$ under one condition: that $A_2$ is approached by planar creases whose strain, at unit size, tends to zero at large distances, in the reference and in the deformed position, uniformly. No existence of a critical crease and no decay rate are assumed. The gain comes from a slow variation of the size of the crease along its length; for a variation of wavelength $\ell$ it is at least of order $\ell^{-2}\ln\ell$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+For $d=2,3$ let $H_d=\{x\in\R^d:x_d<0\}$. Let $\mathcal A_d$ be the set of maps $\psi=\id+u$ that are smooth on a neighbourhood of $\overline{H_d}$, injective on $\overline{H_d}$, satisfy $\det D\psi=1$ there, and have $u=0$ outside a bounded subset of $\overline{H_d}$. Put
+\begin{equation}\label{Ad}
+A_d=\sup_{\psi\in\mathcal A_d,\ \psi\neq\id}\ \frac{-\int_{H_d}(|\nabla u_d|^2+2\partial_du_d)\dd x}{\sum_{i<d}\int_{H_d}|\nabla u_i|^2\dd x}.
+\end{equation}
+The denominator vanishes only for $\psi=\id$: if $u_i=0$ for $i<d$, then $\det D\psi=1$ gives $\partial_du_d=0$, so $u=0$. If the half-space is first stretched by $F=\operatorname{diag}(\lambda,\dots,\lambda,\lambda^{1-d})$, then $\int(|D(F\psi)|^2-|F|^2)<0$ for some $\psi\in\mathcal A_d$ if and only if $\lambda^{2d}<A_d$. So $\lambda_c=A_2^{1/4}$ is the critical stretch for creasing in plane strain, and $A_3^{1/6}$ is the critical common stretch in equibiaxial compression, with all three-dimensional localized perturbations admitted. Zhang and Cui \cite{ZC,PC} asked whether $A_3=A_2$, that is, whether folding that varies along the crease can lower the energy before a straight crease does.
+
+\begin{theorem}[computer-assisted]\label{main}
+$A_3>0.1816$. Consequently, for every common stretch $\lambda\le0.7525$ there is a $\psi\in\mathcal A_3$ with $\int_{H_3}(|D(F\psi)|^2-|F|^2)\dd x<0$.
+\end{theorem}
+
+\begin{corollary}\label{cond}
+If $\lambda_c\le0.6527$, then $A_3>A_2$.
+\end{corollary}
+\begin{proof}
+$0.6527^4=0.18149\ldots<0.1816$. The number in the theorem is $0.7525^6=0.18156\ldots<0.1816$.
+\end{proof}
+
+The second result does not use numerical values of $A_2$ beyond the known bounds. It is proved in Section~\ref{sec:gap}, independently of Sections~\ref{sec:map}--\ref{sec:smooth}.
+
+\medskip\noindent\textbf{Theorem~\ref{gap}} (conditional). \emph{If $A_2$ is approached by planar creases that satisfy condition \textup{(H)} of Section~\ref{sec:gap}, that is, creases of unit size whose strain tends to zero at large distances, in the reference and in the deformed position, uniformly along the sequence, then $A_3>A_2$.}
+
+\paragraph{Relation to earlier work.} Zhang and Cui \cite{ZC} proved $A_2\le A_3<1$, equality for tests in which one tangential displacement vanishes, and a common limit for small gradients. The author's paper \cite{Song} gives $0.6474<\lambda_c\le0.76$, hence $0.1756<A_2$, and by $A_2\le A_3$ also $A_3>0.1756$. Theorem~\ref{main} raises this lower bound for $A_3$ by about $3.4\%$. Numerical values of $\lambda_c$ in the literature are near $0.6475$ \cite{Song}, that is $A_2\approx0.1758$; Chen and Yang \cite{CY} construct a finite plane-strain crease which gives a numerical upper bound for the critical compression. If this numerical value is correct, then $A_3>A_2$. Let $X$ and $Y$ be the two integrals in the denominator of \eqref{Ad}. Ma \cite{Ma} showed that, if $|\partial_yu_y|$ is small everywhere and $\int|Du|^8\le K\int|Du|^2$ with $K\ge1$, then a gain $\eta>0$ of the quotient over $A_2$ needs $Y/(X+Y)\ge c\,\eta^4/K$. This lower bound depends on $\eta$ and tends to zero with it. In the map of Theorem~\ref{main} the share $Y/(X+Y)$ is about $0.21$ (a numerical value, not used). In the maps of Section~\ref{sec:gap}, with modulation wave number $k=1/\Lambda$, both the share and the gain tend to zero, and both are of order $k^2\ln\Lambda$ (see the end of Step~6 there). So the share is much larger than $\eta^4$ and there is no conflict. Xie \cite{Xie} reported the upper bound $A_3\le0.81$, and that the quotient in \eqref{Ad} is at most $0.1756$ if $|Du|\le0.112$ everywhere. Our bound does not contradict either statement: it lies below $0.81$, and our map has large gradients. We have not checked the proof in \cite{Xie} in detail and do not use it. Together the two results would give $0.1816<A_3\le0.81$. We have not found a lower bound for $A_3$ above the planar one in the literature.
+
+\paragraph{Idea of the proof.} We take one crease of finite length: the surface folds into contact in a region along a segment, and the fold ends at both ends of it. The map is given by $C^1$ cubic splines in cylindrical coordinates around the crease line. Its Jacobian is not $1$. After one coefficient is adjusted so that the total volume is correct, two explicit changes of variables make it exactly $1$: a shift along the crease in a far annulus, which gives every cross-section the correct area, and then a rearrangement inside each cross-section. The energy of the corrected map is an integral of explicit functions, and it is enclosed by a program that uses polynomial approximation with rigorous remainders. The corrected map is Lipschitz and has self-contact. In Section~\ref{sec:smooth} we approximate it by maps in $\mathcal A_3$. This proof uses neither the existence of an extremal planar crease nor any information on the far field. For Theorem~\ref{gap} we show that the limit, far away, of creases as in (H) has a dipole field with the fixed coefficient $2a$. We let the size of a crease of the sequence vary slowly along its length and correct the far field. For the wavelength $2\pi\Lambda$ the energy per period is then at most $\mu_\Lambda(-|c_0|+o(1))\ln\Lambda$, where $\mu_\Lambda>0$ is of order $1/\Lambda$.
+
+\paragraph{Limits.} We do not decide whether $A_3=A_2$ without a condition. Either of two things would suffice: an upper bound $\lambda_c\le0.6527$ in place of $0.76$, or a proof of (H). The number $0.1816$ is the value of one test map and not an estimate of $A_3$ from above.
+
+\paragraph{Notation.} From now on $d=3$, $x=(x,y,z)$, $H=\{z<0\}$, and
+\[ X=\int_H|\nabla u_x|^2,\quad Y=\int_H|\nabla u_y|^2,\quad B=\int_H(|\nabla u_z|^2+2\partial_zu_z),\quad E_a(\psi)=a(X+Y)+B. \]
+So $A_3>a$ if and only if $E_a(\psi)<0$ for some $\psi\in\mathcal A_3$. For fixed $\psi$ the number $E_a(\psi)$ increases with $a$.
+
+\section{The map}\label{sec:map}
+All maps are symmetric with respect to $x=0$ and $y=0$, and we describe them for $x\ge0$, $y\ge0$. Put $L=75$, $R_1=e^{-3.5}$, $R_o=e^{4.7}$ and
+\[ x=R\sin\Theta,\qquad z=-R\cos\Theta,\qquad 0\le\Theta\le\tfrac\pi2,\qquad s=\ln R . \]
+The free surface is $\Sigma=\{\Theta=\pi/2\}$, and $\Theta=0$ is the symmetry plane $x=0$.
+
+\paragraph{The spline map.} Let
+\begin{equation}\label{psi}
+\psi=\bigl(R(\sin\Theta+U),\ y+V,\ -R\cos\Theta+W\bigr),
+\end{equation}
+where $U,V,W$ are $C^1$ tensor-product cubic splines in $(s,\Theta,y)$ with double knots. The knots are
+\begin{align*}
+s:&\ -3.5,-2.3,-1.5,-.95,-.55,-.28,-.12,-.04,0,.04,.12,.28,.5,.8,1.2,1.7,2.3,3,3.8,4.7,\\
+2\Theta/\pi:&\ 0,.22,.44,.64,.8,.91,.97,1,\qquad y:\ 0,6,12,18,25,35,50,75 .
+\end{align*}
+(The knots in $s$ and $y$ are the double-precision numbers stored in the data file, which are used exactly; the knots in $\Theta$ are the exact multiples of $\pi/2$.) In the core $R\le R_1$ the variable $s$ is replaced by $\xi=R/R_1\in[0,1]$, in which the functions are cubic polynomials, joined with the same $C^1$ rule in the variable that is $\xi$ in the core and $1+s-\ln R_1$ outside. The $3\times42\times16\times16$ coefficients are in the file \texttt{data/crease\_coefficients.npz}. (Convention: at $\xi=0$ the functions $V,W$ do not depend on $\Theta$. Their coefficients there are the ones with $\Theta$-index $0$; the numbers stored for the other $\Theta$-indices at $\xi=0$ are ignored.) The following properties hold exactly, because they are conditions on single coefficients:
+\begin{itemize}
+\item $U=0$ on $\Theta=0$; $V=0$ on $y=0$; $V$ and $W$ are independent of $\Theta$ at $\xi=0$;
+\item $U,V,W$ and their first derivatives vanish at $R=R_o$ and at $y=L$; we extend them by zero;
+\item the coefficients of $U$ on $\Sigma$ are $\ge-1$; as the basis functions are nonnegative with sum $1$, $U\ge-1$ and $\psi_x\ge0$ on $\Sigma$. Where $U=-1$ the surface is in contact with its mirror image.
+\end{itemize}
+Let $J=\det D\psi$. Since $U,V,W$ are $C^1$ and $V,W$ do not depend on $\Theta$ at $\xi=0$, the matrix $D\psi$ is bounded and $J$ is Lipschitz in $(s,y)$ for fixed $\Theta$ with bounded derivatives $J_s=R\,\partial_RJ$ and $J_y$, defined piecewise. The program of Section~\ref{sec:energy} shows $|J-1|\le0.72$, so $J>0$.
+
+\paragraph{Step 1: total volume.} On $\Theta=0$ we have $\psi_x=0$, and on $y=0$ and $y=L$ we have $\psi_y=y$. By Stokes' theorem, over the quarter body,
+\begin{equation}\label{vol}
+\int(J-1)\dd V=\int_\Sigma W\,J_2\dd x\dd y,\qquad J_2=\frac{\partial(\psi_x,\psi_y)}{\partial(x,y)}=(1+U+U_s)(1+V_y)-U_yV_s .
+\end{equation}
+(In the core $U_s$ means $\xi U_\xi$.) This is affine in $W$. We add $\eps$ to one coefficient of $W$, with index $(38,15,12)$. The slope is $171.12\ldots$, and the integral at $\eps=0$ is about $10^{-16}$, so there is a unique $\eps$, $|\eps|\le10^{-18}$, for which the integral is zero. (The polynomial parts are computed with rational numbers, the moments of $e^s$ with ball arithmetic.) From now on $\psi$ is the map with this $\eps$. The energy bound below allows for all $|\eps|\le10^{-18}$.
+
+\paragraph{Step 2: balance of the cross-sections.} Let
+\[ G(y)=\int_{\{0<R<R_o\}}(J-1)R\dd R\dd\Theta,\qquad g(y)=\int_0^yG . \]
+Then $g(0)=g(L)=0$ and $G(L)=0$. In the annulus $R_o<R<eR_o$ put $\zeta=\ln(R/R_o)$, $w=16\zeta^2(1-\zeta)^2$, and let $w=0$ elsewhere; let $q=-g/\int w\,R\dd R\dd\Theta$ and
+\[ N(x,y,z)=(x,\ y+w\,q(y),\ z). \]
+There $\psi=\id$. So $\psi'=\psi\circ N$ has the Jacobian $J'=J$ for $R<R_o$ and $J'=1+wq'$ in the annulus, and in \emph{every} cross-section $\int(J'-1)R\dd R\dd\Theta=G+q'\int wR\dd R\dd\Theta=0$. The program also shows $J'>0$ in the annulus, so $N$ is a homeomorphism.
+
+\paragraph{Step 3: rearrangement in the cross-sections.} Let $\alpha(R,y)=\frac2\pi\int_0^{\pi/2}J'\dd\Theta$ and
+\begin{equation}\label{M}
+\kappa^2=2\int_0^R\alpha\rho\dd\rho,\qquad \hat\Theta=\frac1\alpha\int_0^\Theta J'\dd\Theta',\qquad M:(R,\Theta,y)\mapsto(\kappa,\hat\Theta,y).
+\end{equation}
+In the orthonormal frames of the two sets of cylindrical coordinates
+\begin{equation}\label{DM}
+DM=\begin{pmatrix}\alpha R/\kappa&0&\kappa_y\\ \kappa\hat\Theta_R&\kappa J'/(R\alpha)&\kappa\hat\Theta_y\\0&0&1\end{pmatrix},\qquad \det DM=J' .
+\end{equation}
+By Step 2, $\kappa=R$ for $R\ge eR_o$, and $J'=1$ there, so $M=\id$. $M$ is bi-Lipschitz: $J'$ lies between two positive constants, hence so do $\kappa/R$ and $\alpha$, and $\kappa$ and $\hat\Theta$ are strictly increasing in $R$ and in $\Theta$; the other entries of \eqref{DM} are bounded because $J'_s$ and $J'_y$ are bounded (in the annulus $J'_s=w_sq'$ and $q'$ is bounded, and $J'_y=wq''$ is a multiple of $wG'$, and $G'$ is bounded since $J_y$ is; $J'$ is continuous at $R=R_o$ and $R=eR_o$, since $J=1$ and $w=0$ there); and $\det DM=J'$. So $M$ is a continuous, piecewise $C^1$ bijection away from the axis, with $\hat\Theta(\pi/2)=\pi/2$, and $DM$, $DM^{-1}$ are bounded. Since $\kappa_y=O(R)$, $M$ is continuous up to the axis, and as the quarter space is convex, the bounds for the derivatives give Lipschitz bounds for $M$ and $M^{-1}$. For $y\ge L$, $M=\id$. $M$ preserves $\Theta=0$, $\Theta=\pi/2$ and every cross-section. Finally
+\begin{equation}\label{star}
+\psi^*=\psi\circ N\circ M^{-1}
+\end{equation}
+is Lipschitz, satisfies $\det D\psi^*=1$ almost everywhere, and is the identity outside a bounded set.
+
+\begin{lemma}\label{inj}
+$\psi^*$ is injective outside a null set, and $\psi$ maps $\Omega=\{x>0,\ z<0,\ 0<y<L\}$ injectively into itself with respect to $x$ and $y$: $\psi_x>0$ and $0<\psi_y<L$ on $\Omega$.
+\end{lemma}
+\begin{proof}
+On each of the $140$ rectangles of $\Sigma$ the function $J_2$ is a polynomial in $(s,y)$ (in $(\xi,y)$ in the core). Its Bernstein coefficients, computed with rational numbers, are all nonnegative. So $J_2\ge0$ on $\Sigma$. The program also shows $1+V_y\ge0.7$ on $\Sigma$, see \eqref{surf}. So $\psi_y$ increases in $y$ there, from $0$ at $y=0$ to $L$ at $y=L$, and $0\le\psi_y\le L$ on $\Sigma$.
+
+Let $p\notin\psi(\partial\Omega)$. On $\Sigma$ we have $\psi_x\ge0$ and $0\le\psi_y\le L$, and the other faces of $\Omega$ are mapped into $\{x=0\}$, $\{y=0\}$ and $\{y=L\}$. So the sets $\{x<0\}$, $\{x>0,\,y<0\}$ and $\{x>0,\,y>L\}$ do not meet $\psi(\partial\Omega)$. Each of them is connected and contains points without preimage in $\Omega$, since $\psi-\id$ is bounded. Hence the degree is $0$ there. Let $p_x>0$ and $0<p_y<L$. The images of the parts of $\partial\Omega$ on $\Theta=0$, $y=0$ and $y=L$ lie in $\{x=0\}$, $\{y=0\}$ and $\{y=L\}$, and do not meet the vertical line through $p$. The planar map $\Phi=(\psi_x,\psi_y)|_\Sigma$ on $[0,\infty)\times[0,L]$ satisfies $\psi_x\ge0$, maps the sides $x=0$, $y=0$, $y=L$ into the corresponding lines, and is the identity far away. The straight homotopy to the identity keeps these properties, so $(p_x,p_y)$ is never on the image of the boundary, and the degree of $\Phi$ there is $1$. As $J_2\ge0$, the area formula shows that almost every $(p_x,p_y)$ has exactly one preimage. For these, the vertical line crosses $\psi(\partial\Omega)$ once. The degree $\deg(\psi,\Omega,p)$ is constant on the two parts of the line. It is $1$ below the crossing, because $\psi=\id$ for large $-z$ and $\psi-\id$ is bounded, and $0$ above it, because points far above have no preimage. The set $\psi(\partial\Omega)$ is closed and null, and the degree is locally constant off it, so the degree is $0$ or $1$ at every $p\notin\psi(\partial\Omega)$, and $0$ if $p_x<0$ or $p_y\notin[0,L]$.
+
+In $\Omega$ the map $\psi$ is $C^1$ with $J>0$, hence open, and the number of preimages of $p\notin\psi(\partial\Omega)$ is at most the degree. If two points of $\Omega$ had the same image, all points of a nonempty open set would have two preimages, a contradiction. By openness $\psi(\Omega)$ lies in the interior of the closure of the set where the degree is $1$, so $\psi_x>0$ and $0<\psi_y<L$ on $\Omega$. By symmetry, and as $\psi=\id$ for $|y|\ge L$, $\psi$ is injective off a null set. $N$ and $M$ are bi-Lipschitz homeomorphisms of $H$, so the same is true of $\psi^*$.
+\end{proof}
+
+\section{The energy}\label{sec:energy}
+Since $\int\partial_xu_x=\int\partial_yu_y=0$, a change of variables by $M$ gives, over the quarter body,
+\begin{equation}\label{E}
+\tfrac14E_a(\psi^*)=\int\Bigl[a\bigl(|f^x|^2+|f^y|^2\bigr)+|f^z|^2-(2a+1)\Bigr]J'\dd V,\qquad f=D\psi'\,DM^{-1},
+\end{equation}
+where $f^x,f^y,f^z$ are the rows of $f$. By \eqref{DM} the integrand is an explicit function of $D\psi'$, $J'$, $J'_s$, $J'_y$ and of integrals of these over $\Theta$ and $R$. It does \emph{not} contain $J'_\Theta$. This is used in Section~\ref{sec:smooth}.
+
+\begin{proposition}[computer-assisted]\label{energy}
+$\frac14E_a(\psi^*)=-0.02053\pm0.00092$ for $a=0.18161$. In particular $E_{0.1816}(\psi^*)<0$.
+\end{proposition}
+\begin{proof}
+The region $\{R\le eR_o,\ y\le L\}$ is divided into $22\times7\times7$ boxes in $(s,\Theta,y)$: the $20\times7\times7$ knot boxes and two layers of boxes in the annulus. On each box every quantity in \eqref{E} is represented by a tensor-product Chebyshev polynomial with double-precision coefficients, with at most $13$ terms in each variable, and a bound for the supremum of the remainder.
+\begin{itemize}
+\item The polynomials for $U,V,W$ and their derivatives are computed with rational numbers from the data file and then rounded; $e^{\pm s}$, $\sin\Theta$, $\cos\Theta$ are expanded with explicit bounds for the tails.
+\item Products are formed by convolution of coefficients. Truncated terms and a bound for the rounding errors are added to the remainder.
+\item Reciprocals and reciprocal square roots are guessed by interpolation and then verified: if $|1-pr|\le\delta<1$, then $|1/p-r|\le|r|\delta/(1-\delta)$, and similarly for $p^{-1/2}$, where the program also checks that the guess $r$ is positive at the centre of the box; since $|1-pr^2|<1$, $r$ has no zero and is positive on the whole box.
+\item The integrals in $\Theta$, in $R$ (with $\kappa^2-R^2$ accumulated from $R=0$) and in $y$ are computed on the coefficients.
+\end{itemize}
+The rounding errors are bounded as follows. A sum of $K$ products of doubles has error at most $1.01Ku$ times the sum of the absolute values, $u=2^{-53}$. For products of polynomials $K\le(2m_1+1)(2m_2+1)(2m_3+1)+8$, where $m_i\le13$ is the smaller of the two numbers of terms in the $i$-th variable. The remainders are sums of fewer than $16000$ nonnegative doubles, and each is multiplied by $1+10^{-11}$. In the sum of the box integrals the error of every single addition is added to the bound, and the final test uses an upper bound for the sum of the value and its error. The functions $e^{\pm s},\sin,\cos$ are evaluated with $60$ digits, for which $10^{-40}$ is added to the remainders.
+
+The change of one coefficient of $W$ by at most $10^{-18}$ is included in the remainders. The sum of all box integrals is the stated enclosure (program \texttt{energy.cpp} with input from \texttt{export\_map.py}). The second statement follows because $E_a$ increases with $a$.
+\end{proof}
+A second program (\texttt{energy\_second.py}), written before the first one and in a different session, uses pointwise multiplication on Chebyshev nodes instead of convolution and coarser rounding bounds. It gives $\frac14E_a(\psi^*)=-1.0636\pm0.6024$ at $a=0.18$, which proves the weaker bound $A_3>0.18$ for the class of Lipschitz maps of Section~\ref{sec:map}. The first program gives $-1.06364\pm0.00091$ there.
+
+\section{Approximation by smooth injective maps}\label{sec:smooth}
+\begin{proposition}\label{smooth}
+There are $\psi_n\in\mathcal A_3$ with $E_a(\psi_n)\to E_a(\psi^*)$ for every $a$.
+\end{proposition}
+Theorem~\ref{main} follows from Propositions~\ref{energy} and \ref{smooth}. The plan is to modify $\psi$ and then to repeat Steps 1--3 of Section~\ref{sec:map} for the modified map. The formulas there contain only $D\psi$, $J$, $J_s$, $J_y$, the function $w$ and integrals of these. So by dominated convergence we have:
+
+\smallskip\noindent\textbf{(C)} \emph{If $\psi_j$ are modifications of $\psi$ with supports in a fixed bounded set and with total volume defect zero, the Jacobians $J_j$ are Lipschitz in $(s,y)$ for almost every $\Theta$ (so they have no jumps in $s$ or $y$) and have a uniform positive lower bound, $D\psi_j,J_j,J_{j,s},J_{j,y}$ are uniformly bounded and converge almost everywhere to the corresponding functions of a limit map, and the functions $w_j$ used in Step 2 of Section~\ref{sec:map} converge to $w$ in $C^1$, are supported in the same annulus $R_o\le R\le eR_o$, and vanish where $\psi_j\ne\id$, and if $1+w_jq_j'$ has a uniform positive lower bound, then the energies of the corrected maps converge to the energy of the corrected limit map.}
+
+\smallskip
+At every stage below, for each value of the parameters, we first restore \eqref{vol}$\,=0$ by a change of the coefficient $\eps$ of Step 1, and only then form the corrected map. This is always understood and not repeated in the notation. The dependence on $\eps$ is affine with slope close to $171.12$. At each stage the defect for fixed $\eps$ and the slope converge by dominated convergence. Since the limit map has defect zero with its own $\eps$, the values of $\eps$ converge to that of the limit map. The bounds $J\ge c>0$ below are not affected: $\eps$ changes $J$ only where $3\le s\le4.7$, and there $J\ge0.28$ for the original map and all modifications change $J$ by an amount that tends to zero with the parameters. The last condition in (C), the lower bound for $1+w_jq_j'$, holds for large $j$: the derivatives $G_j'(y)=\int J_{j,y}R\dd R\dd\Theta$ are uniformly bounded and $G_j\to G$ for almost every $y$ (Fubini's theorem and dominated convergence), so $G_j\to G$ uniformly. The limit map has a positive lower bound for $1+wq'$: for $\psi$ the program shows it, and then it follows from stage to stage. The support of the basis function that belongs to $\eps$ is away from the axis, outside the tube $R\le\rho$ that is changed in Step~3. Outside this tube $W$ enters neither $J_2$ nor $(\psi_x,\psi_y)$, so these do not depend on $\eps$. The parameters are chosen in the order $\delta$, $k$, $\tau$, $\rho$, $\rho_1$, $m$, where $\tau$ and $\rho_1$ belong to Step~3: $\tau$ depends on $\delta,k$, and $\rho_1$ on $\rho,\tau$. The limits are taken in the order $m\to\infty$, $\rho\to0$, $k\to\infty$, $\delta\to0$, and at each stage the bounds may depend on the parameters that are sent to their limits later.
+
+\paragraph{Step 1: opening the contact.} Replace $U$ by $U+\delta\eta$ with $\eta=\chi_0(\Theta)\chi_1(s)\chi_2(y)\ge0$ smooth, where $\chi_0=0$ near $\Theta=0$ and $\chi_0(\pi/2)=1$; $\chi_1=1$ for $s\le2.3$ and $\chi_1=0$ for $s\ge4.6$; $\chi_2=1$ for $y\le50$ and $\chi_2=0$ for $y\ge74$. With rational arithmetic one checks on $\Sigma$ that
+\begin{equation}\label{surf}
+1+V_y\ge0.7\ \text{ everywhere,}\qquad J_2\ge0.5\ \text{ and }\ 1+U\ge0.5\ \text{ where } s\ge2.3\text{ or }y\ge50 .
+\end{equation}
+Where $\eta=1$ near the point in question on $\Sigma$, $J_2$ increases by $\delta(1+V_y)\ge0.7\delta$ and $1+U$ by $\delta$. Elsewhere $J_2\ge0.4$ and $1+U\ge0.5$ for small $\delta$. So the new map $\psi_\delta$ has $J_2>0$ on $\Sigma$ and $\psi_{\delta,x}\ge c_\delta x$ there with $c_\delta>0$. As $\delta\to0$, $D\psi_\delta,J,J_s,J_y$ converge uniformly. The proof of Lemma~\ref{inj} applies to $\psi_\delta$; in particular $\psi_\delta(\Omega)\subset\{x>0\}$.
+
+\paragraph{Step 2: smoothing in $y$.} The functions $V,W$ are only $C^1$ in $y$. We smooth them in $y$ before the axis is changed in Step 3; otherwise the Jacobian would jump at the knots in $y$. In the coordinates $(s,\Theta,y)$, and $(\xi,\Theta,y)$ in the core, extend $U+\delta\eta$ and $W$ evenly and $V$ oddly to $y<0$, and by zero to $|y|>L$, and convolve them in $y$ with a nonnegative even $C_c^\infty$ kernel of integral $1$ and width $1/k$. Call the new map $\psi_{\delta,k}$. It still satisfies $U=0$ on $\Theta=0$, $V=0$ on $y=0$, and $V,W$ are independent of $\Theta$ at $\xi=0$. Its regularity in $s,\Theta$ is unchanged, and it is the identity for $y\ge L+1/k$. On $\Sigma$ the lower bound for $1+U$ is preserved, being a convex average.
+
+We show that (C) applies. Away from $y=0$ the convergence $D\psi_{\delta,k}\to D\psi_\delta$ is uniform. At $y=0$ the even extensions of $U$ and $W$ have a jump in $U_y$, $W_y$. In $J$ the derivatives $\partial_y\psi_x$, $\partial_y\psi_z$ are multiplied by minors that contain $V_s/R$ or $V_\Theta/R$. These are $O(|y|)$ uniformly in $R$ and $k$, since $V$ is odd in $y$ and, in the core, $V_\Theta/\xi$ is a polynomial. The same holds for $J_2$, where $U_y$ is multiplied by $V_s$. So $J$ and $J_2$ converge uniformly. In $J_y$ the second derivatives $U_{yy},W_{yy}=O(k)$ occur only for $|y|\le1/k$ and with factors $O(1/k)$. So $J_s$ and $J_y$ are bounded uniformly in $k$ and converge almost everywhere. For large $k$ we have $J\ge c>0$ and $J_2>0$ on $\Sigma$. Fix such a $k$. All functions are now $C^\infty$ in $y$.
+
+\paragraph{Step 3: changing the axis.} The map is not smooth at $R=0$. Near the axis
+\[ \psi_{\delta,k}=(0,\ y+V_0(y),\ W_0(y))+R\,Q(\Theta,y)+O(R^2), \]
+with an error $O(R)$ in the gradient. At the axis $J=(1+V_0')\,j_0$, where $j_0$ is the Jacobian of the planar map $R\widetilde Q$,
+\[ \widetilde Q=\Bigl(Q_1,\ Q_3-\tfrac{W_0'}{1+V_0'}Q_2\Bigr)=\tilde r(\sin\varphi,-\cos\varphi),\qquad j_0=\tilde r^2\varphi_\Theta . \]
+Since $J>0$, neither factor vanishes; for large $y$ the map is the identity, so $1+V_0'>0$ and $\varphi_\Theta>0$. At $\Theta=0$ we have $Q_1=0$, so $\varphi(0,y)$ is $0$ or $\pi$. The second component of $\widetilde Q(0,y)$ is continuous in $y$ and does not vanish, because $\tilde r\ne0$, and for large $y$ the map is the identity; so $\varphi(0,y)=0$ for all $y$, and $\varphi$ increases from $0$. For $\psi_\delta$ we have $Q_1\ge0$ because $\psi_\delta(\Omega)\subset\{x>0\}$, and $Q_1(\pi/2)\ge c_\delta$; hence $0<\varphi(\pi/2,y)<\pi$. By uniform convergence and compactness in $y$ this also holds for $\psi_{\delta,k}$ if $k$ is large (the jump of $W_0'$ at $y=0$ is multiplied by $Q_2=O(|y|)$).
+
+Let $\beta(R)$ be a smooth function of $\ln R$ that increases from $0$ to $1$ for $\rho_1<R<\rho$, with $|R\beta'|+|R^2\beta''|\le\tau$; this is possible if $\ln(\rho/\rho_1)$ is large. Put
+\[ \hat\varphi=(1-\beta)\Theta+\beta\varphi,\qquad \hat r=(1-\beta)r_0+\beta\tilde r,\qquad r_0(y)=(1+V_0')^{-1/2}, \]
+replace $\widetilde Q$ by $\hat r(\sin\hat\varphi,-\cos\hat\varphi)$, and multiply $Q_2$ and the $O(R^2)$ terms by $\beta$. Call the result $\hat\psi$. For $R\le\rho$,
+\[ J=(1+V_0')\hat r^2\hat\varphi_\Theta+O(\tau+\rho),\qquad \hat\varphi_\Theta\ge\min(1,\min\varphi_\Theta)>0 . \]
+So $J\ge c>0$ if $\tau$ and $\rho$ are small, $\tau$ depending on $\delta,k$. On $\Sigma$ the first component is $R\hat r\sin\hat\varphi(\pi/2)+O(R^2)$. The angle $\hat\varphi(\pi/2)$ lies between $\pi/2$ and $\varphi(\pi/2)<\pi$, so the sine is bounded below by a positive number; the $R$-derivative of the first component is positive up to $O(\tau+\rho)$, and $\partial_y\psi_x=O(\rho)$. Hence $J_2>0$. For $R<\rho_1$
+\begin{equation}\label{inner}
+\hat\psi=(r_0x,\ y+V_0,\ W_0+r_0z),\qquad J=r_0^2(1+V_0')=1\ \text{ exactly.}
+\end{equation}
+Because all coefficients are smooth in $y$, the bounds for $D\hat\psi$, $J_s$ and $J_y$ depend on $\delta,k,\tau$ but not on $\rho$. The change is confined to a tube of volume $O(\rho^2)$, so (C) applies as $\rho\to0$.
+
+\paragraph{Step 4: smoothing in all variables.} Continue $\hat\psi$ across $\Sigma$ to $\Theta$ slightly larger than $\pi/2$: the splines polynomially, $\chi_0$ smoothly, and $\varphi$, $\tilde r$ by their definition, in which $\widetilde Q\ne0$ persists. The continuation is defined in a wedge, which contains the balls of radius $1/m$ around the points of $\overline H$ with $R\ge\rho_1/2$ if $m$ is large. Extend by the symmetries in $x$ and $y$. Let $k_m\ge0$ be a $C_c^\infty$ kernel of integral $1$ and width $1/m$ that is even in each variable, and
+\[ \psi_m=(1-\chi)\hat\psi+\chi\,(\hat\psi*k_m),\qquad \chi=0\ (R<\rho_1/2),\quad \chi=1\ (R>\tfrac34\rho_1), \]
+with $\chi$ a smooth function of $R$.
+By \eqref{inner} $\hat\psi$ is smooth for $R<\rho_1$, so $\psi_m$ is smooth, converges with all derivatives for $R\le\frac34\rho_1$, and has $J_m=1$ exactly for $R<\rho_1/2$. It is the identity for $y\ge L+1/k+1/m$. In Steps 1--3 of Section~\ref{sec:map} the length $L$ is replaced by this number (by $L+1/k$ in Steps 2 and 3 of the present section), and $G$ is the integral of $(J_m-1)R$ over the whole support of $J_m-1$, that is, over $R<R_o+1/m$. The total defect is zero, so $g$ vanishes at the new end point.
+
+Away from $x=0$, $\hat\psi$ is $C^1$ and piecewise smooth, so $D\psi_m\to D\hat\psi$ locally uniformly and $J_s,J_y$ are bounded and converge almost everywhere. On $x=0$ the derivatives $\partial_x\psi_y$ and $\partial_x\psi_z$ of the even extension may jump. The Jacobian is affine in them, with coefficients that contain $\partial_y\psi_x$ or $\partial_z\psi_x$, which vanish on $x=0$ and are $O(|x|)$. This holds for $\psi_m$ too, uniformly in $m$, because $\psi_{m,x}$ is odd in $x$ and the derivatives of $\partial_y\psi_{m,x}$, $\partial_z\psi_{m,x}$ are bounded. So $J_m\to J$ uniformly. The second derivatives created by the smoothing are $O(m)$ and live in $|x|\le C/m$. In $J_s=xJ_x+zJ_z$ they are multiplied by $|x|$, and $J_y$ contains only mixed derivatives that are bounded. So (C) applies as $m\to\infty$. The same argument gives $J_{2,m}\to J_2$. For large $m$ we have $J_m\ge c>0$ on $\overline H$ and $J_{2,m}>0$ on $\Sigma$.
+
+\paragraph{Step 5: injectivity.} The map $\Phi_m=(\psi_{m,x},\psi_{m,y})|_\Sigma:\R^2\to\R^2$ is a proper local diffeomorphism, hence a diffeomorphism by Hadamard's theorem. So $\psi_m(\Sigma)$ is the graph of a smooth function, and $\psi_m$ maps $\Sigma$ diffeomorphically onto it. For points off the graph the degree of $\psi_m$ is $1$ below and $0$ above, for the same reason as in the proof of Lemma~\ref{inj}. Since $J_m>0$, every point below the graph has exactly one preimage in $H$ and the points above have none. No point of $H$ is mapped to the graph, since otherwise, $\psi_m$ being open, points above the graph would have preimages. So $\psi_m$ is a diffeomorphism of $\overline H$ onto the closed region below the graph.
+
+\paragraph{Step 6: volume correction.} Choose $\eps_m$ so that the total volume defect of $\psi_m$ vanishes, before Step~5 is applied. Here $\eps$ is changed in the coefficient of $W$ before the convolutions, so $\psi_m$ remains smooth. The convolutions are linear, and $\eps$ does not enter $(\psi_{m,x},\psi_{m,y})$ if $m$ is large, because the support of its basis function has a positive distance from the tube $R\le\rho$. So the defect is still affine in $\eps$, with a slope that converges to the one for $\hat\psi$ as $m\to\infty$. As the defect of $\hat\psi$ is zero, $\eps_m$ converges to the value for $\hat\psi$, and the bounds for $J_m$ and $J_{2,m}$ in Step~4 hold for the corrected maps. In Step 2 of Section~\ref{sec:map} replace $w$ by functions in $C_c^\infty$ of the annulus $R_o<R<eR_o$, with supports in the set where $\psi_m=\id$, that converge to $w$ in $C^1$. Then $N_m$ is smooth. For $R<\rho_1/2$ we have $J_m=1$, so $\kappa=R$, $\hat\Theta=\Theta$ and $M_m=\id$. Elsewhere the polar coordinates are smooth, and $J_m$ is even in $x$. So $M_m$ is smooth, preserves $z=0$, is the identity outside a bounded set, and has $\det DM_m=J_m'>0$. It is a diffeomorphism of $\overline H$. The map $\psi_m\circ N_m\circ M_m^{-1}$ is smooth up to the boundary and injective on $\overline H$, has determinant $1$, and is the identity outside a bounded set. A smooth extension to a neighbourhood of $\overline H$ with determinant $1$ is obtained as follows: the formulas for $\psi_m$, $N_m$, $M_m$ make sense and are smooth for $\Theta$ slightly larger than $\pi/2$, where $\alpha$ is still computed from $0\le\Theta\le\pi/2$, and \eqref{DM} remains valid there. By (C) the energies converge in the stated order of limits. $E_a$ is affine in $a$, so a diagonal sequence chosen for two values of $a$ serves for all $a$. This proves Proposition~\ref{smooth}. \qed
+
+\section{A strict gap for localized threshold creases}\label{sec:gap}
+In this section $a=A_2$ and $r=\sqrt a=\lambda_c^2$. By \cite{Song}, $0.4191<r<0.578$, so $r>\sqrt2-1$ and
+\[ \varkappa:=r^3+r^2+3r-1>0 . \]
+For planar maps we write $x=(x,z)$ and $E=E_a$; then $E\ge0$ on $\mathcal A_2$ by definition of $A_2$. Since $\det(I+Du)=1$ means $\operatorname{div}u=-\det Du$,
+\begin{equation}\label{Eq}
+E(\id+u)=\int_{H_2}q(Du),\qquad q(M)=a|M_1|^2+|M_2|^2-2\det M,
+\end{equation}
+where $M_1,M_2$ are the rows of $M$. We use the following property.
+
+\smallskip\noindent\textbf{(H)} \emph{There are $\psi_n=\id+u_n\in\mathcal A_2$, points $b_n\in\R^2$ and a decreasing function $\omega:[0,\infty)\to[0,\infty]$, finite for large $R$, with $\omega(R)\to0$ as $R\to\infty$, such that $\int|\nabla (u_n)_x|^2=1$, $E(\psi_n)\to0$ and}
+\[ |Du_n(x)|\le\omega\bigl(\max\{|x|,|\psi_n(x)-b_n|\}\bigr)\qquad(x\in H_2). \]
+
+\smallskip
+So (H) says that the threshold $A_2$ is approached by creases which, at unit size, have small strain far away, both in the reference and in the deformed position, uniformly along the sequence: for every $\eps>0$ there is $R$ with $|Du_n(x)|\le\eps$ for all $n$ whenever $|x|\ge R$ or $|\psi_n(x)-b_n|\ge R$. No rate is assumed (Ma \cite{Ma2} proved that the energy outside a disk of radius $R$ is at least of order $R^{-2}$, which is the rate found below), nothing is assumed about the strain near the crease, and the existence of an extremal crease is not assumed.
+
+\begin{theorem}\label{gap}
+If \textup{(H)} holds, then $A_3>A_2$. Equivalently, since $A_3\ge A_2$ \cite{ZC}: if $A_3=A_2$, then no maximizing sequence of the planar problem, normalized by $X=1$ and by a horizontal translation, has strains that tend to zero uniformly in the sense of \textup{(H)}.
+\end{theorem}
+
+We do not prove (H). It would fail if every planar maximizing sequence carried strains of order one at arbitrarily large distances (relative to $\sqrt X$), for example in thin shear bands or in further creases. The proof has three parts: the far field is determined (Steps 1--4), a three-dimensional test map is built (Step 5), and its energy is computed (Step 6). The letter $C$ denotes constants that depend only on $a$ and $\omega$.
+
+\subsection{The linear problem}
+For matrices let $\operatorname{cof}M=\begin{psmallmatrix}M_{22}&-M_{21}\\-M_{12}&M_{11}\end{psmallmatrix}$, $\mathsf w=\operatorname{diag}(a,1)$. The bilinear form of $q$ is $Q(M,N)=(\mathsf wM-\operatorname{cof}M):N$.
+
+\begin{lemma}\label{coer}
+$\int_{H_2}q(Dv)\ge c\int_{H_2}|Dv|^2$ for all $v$ with $\operatorname{div}v=0$ and $Dv\in L^2$, with $c>0$.
+\end{lemma}
+\begin{proof}
+Take the Fourier transform in $x$ and scale the wave number to $1$. With $v_z=f$, $v_x=if'$, the minimum of $a\int(|v_x'|^2+|v_x|^2)+\int(|v_z'|^2+|v_z|^2)$ for given $(f(0),f'(0))$ is attained by combinations of $e^z$, $e^{z/r}$ and is the quadratic form with matrix $\begin{psmallmatrix}1+r&-r\\-r&r(1+r)\end{psmallmatrix}$, and $-2\int\det Dv$ adds $1$ to the off-diagonal entries. The determinant of the sum is $r(1+r)^2-(1-r)^2=\varkappa>0$. So the form stays positive if $-2\det$ is replaced by $-2t\det$ with some $t>1$, and the claim holds with $c=(1-1/t)a$.
+\end{proof}
+
+We say that $v$ with $\operatorname{div}v=0$ and $Dv\in L^2_{\rm loc}(\mathcal O)$ solves the homogeneous problem in a relatively open set $\mathcal O\subset\overline{H_2}$ if $\int Q(Dv,D\varphi)=0$ for all divergence-free $\varphi\in C_c^\infty(\mathcal O)$. Here $\varphi$ need not vanish on $z=0$. Then there is a pressure $\pi$ with $\int(\mathsf wDv-\operatorname{cof}Dv-\pi I):D\varphi=0$ for all $\varphi\in C^\infty_c(\mathcal O;\R^2)$ if $\mathcal O$ is a half-annulus: every $g\in L^2$ with support in a fixed compact subset of $\mathcal O$ is the divergence of a field $\varphi\in H^1$ with compact support in $\mathcal O$ and $\|\varphi\|_{H^1}\le C\|g\|_{L^2}$. (Extend $g$ to $z>0$ as an odd function of $z$, which has integral zero, apply Bogovskii's operator in the doubled domain and restrict the result; $\varphi$ is free on $z=0$.) By a small shift in $z$ and a mollification the homogeneous equation holds for all divergence-free $\varphi\in H^1$ with compact support in $\mathcal O$. So the functional $\varphi\mapsto\int(\mathsf wDv-\operatorname{cof}Dv):D\varphi$, which vanishes on divergence-free fields, is $\int\pi\operatorname{div}\varphi$ with $\pi\in L^2_{\rm loc}$.
+
+\begin{lemma}\label{laurent}
+Let $v$ solve the homogeneous problem in $\{\rho_1<|x|<\rho_2\}$, $\rho_2>\rho_1/r^2$. Then for $\rho_1/r<|x|<r\rho_2$, $Dv=\sum_{m\in\mathbb Z}T_m$ with $T_m$ homogeneous of degree $m$, in a two-dimensional space $\mathcal T_m$ of gradients of solutions. If $\rho_1=1$ and $\rho_2$ is fixed, then for every compact part $\{\sigma_1\le|x|\le\sigma_2\}$ of the smaller half-annulus there are $C$ and $\theta<1$ with $\|T_m\|_{L^2(\sigma_1<|x|<\sigma_2)}\le C\theta^{|m|}\|Dv\|_{L^2}$.
+\end{lemma}
+\begin{proof}
+Write $v=(-\chi_z,\chi_x)$. Then $(a\partial_z^2+\partial_x^2)\Delta\chi=0$, so $\chi=\operatorname{Re}F(x+iz)+\operatorname{Re}G(x+iz/r)$ with analytic $F,G$, and $\pi=(r-\frac1r)\operatorname{Im}G''+\mathrm{const}$. On $z=0$ both arguments equal $x$, and the natural boundary conditions are
+\[ \operatorname{Re}\bigl[(1+r^2)F''+2G''\bigr]=0,\qquad \operatorname{Im}\bigl[2F''+(r+\tfrac1r)G''\bigr]=\mathrm{const}. \]
+Up to a constant, the two brackets are analytic functions of one variable $\zeta$ in a half-annulus, purely imaginary and real, respectively, on both real intervals. By reflection they extend to single-valued analytic functions in an annulus and have Laurent series. The determinant of the two combinations is $\frac1r((1+r^2)^2-4r)=\frac{(r-1)\varkappa}r\ne0$, so $F''$ and $G''$ have Laurent series, with two real parameters for every power (for power $0$ the functions $F''$, $G''$ are not unique, but $\chi$ ranges over the two-dimensional space of quadratic solutions). It remains to prove the last estimate; this also justifies the use of the boundary conditions. Subtract an affine function from $\chi$, so that $\|\chi\|_{H^2}\le C\|Dv\|_{L^2}$. The problem is invariant under translations in $x$. Let $\eta$ be a cut-off function that need not vanish on $z=0$, and let $\chi'$ be a difference quotient of $\chi$ in $x$. Testing with the stream function $\eta^2\chi'$ (and its difference quotient) gives $\int Q(D\nabla^\perp\chi',D\nabla^\perp(\eta^2\chi'))=0$, and up to terms bounded by $C\|\chi'\|_{H^1}(\|D^2(\eta\chi')\|_{L^2}+\|\chi'\|_{H^1})$ the left side is $\int q(D\nabla^\perp(\eta\chi'))\ge c\|D^2(\eta\chi')\|^2_{L^2}$ by Lemma~\ref{coer}. So $\partial_x\chi$, and by repetition every $\partial_x^k\chi$, is bounded in $H^2$ on smaller half-annuli. The equation $a\chi_{zzzz}=-(1+a)\chi_{xxzz}-\chi_{xxxx}$ gives $\chi_{zzzz}$, interpolation gives $\chi_{zzz}$, and differentiation of the equation gives all higher derivatives. Hence $\chi$ is smooth up to $z=0$, away from the two half-circles, with $\|D^2\chi\|_{C^1}\le C\|Dv\|_{L^2}$. Now $\operatorname{Re}G''=\Delta\chi/(1-\frac1a)$; its harmonic conjugate in the variables $(x,z/r)$ is bounded once it is fixed to be $0$ at one point; and $F''$ is given by $\operatorname{Re}F''=\chi_{xx}-\operatorname{Re}G''$, $\operatorname{Im}F''=-\chi_{xz}-\frac1r\operatorname{Im}G''$. So $F''$, $G''$ and the two constants in the boundary conditions are bounded by $C\|Dv\|_{L^2}$, and Cauchy's estimate for the Laurent coefficients on two circles gives the claim.
+\end{proof}
+The space $\mathcal T_0$ is spanned by the gradients of
+\[ \mathsf Sx=(x,-z),\qquad \mathsf Rx=(z,-ax). \]
+Let $D$, $D'$ be the solutions, homogeneous of degree $-1$, with surface tractions $(\delta_0',0)$ and $(0,\delta_0')$, that is, in the sense of distributions (or after convolution in $x$ with a mollifier) $\int Q(DD,D\varphi)=-\partial_x\varphi_x(0)$ and $\int Q(DD',D\varphi)=-\partial_x\varphi_z(0)$ for divergence-free $\varphi$. With $\rho^2=x^2+z^2$ and $N=r^2x^2+z^2$ one finds
+\begin{equation}\label{D}
+D=\frac{1}{\pi(1-r)\varkappa}\Bigl(1+r^2-\frac{2r^2\rho^2}{N}\Bigr)\frac{(x,z)}{\rho^2},\qquad
+\pi_D=-\frac{2r^2(1+r)}{\pi\varkappa}\,\frac{r^2x^2-z^2}{N^2}.
+\end{equation}
+On $z=0$ this is $D_x=-\frac{1+r}{\pi\varkappa}\frac1x$. $D$ is symmetric and $D'$ antisymmetric in $x$, and they pair with $\mathsf S$, $\mathsf R$ by
+\begin{equation}\label{pair}
+(D,\mathsf S)\mapsto-1,\quad (D',\mathsf R)\mapsto a,\quad (D,\mathsf R)\mapsto0,\quad(D',\mathsf S)\mapsto0 .
+\end{equation}
+So $DD,DD'$ span $\mathcal T_{-2}$.
+
+Let $A_j=\{2^j<|x|<2^{j+1}\}\cap H_2$. For $f\in L^2$ let $v=\mathcal Gf$ be the solution of $\int Q(Dv,D\varphi)=\int f:D\varphi$ for all divergence-free $\varphi$ with $D\varphi\in L^2$, which exists by Lemma~\ref{coer}.
+\begin{lemma}\label{dy}
+Let $f$ be supported in $\overline{A_j}$ and $v=\mathcal Gf$. Then $\|Dv\|_{L^2(A_i)}\le C2^{-|i-j|}\|f\|_{L^2}$. For $i\ge j$ moreover $Dv=\alpha DD+\alpha'DD'+T$ in $A_i$ with $|\alpha|+|\alpha'|\le C\|f\|_{L^1}$ and $\|T\|_{L^2(A_i)}\le C4^{-(i-j)}\|f\|_{L^2}$.
+\end{lemma}
+\begin{proof}
+Let $l_0$ be fixed and so large that Lemma~\ref{laurent} applies in the half-annuli used below. For $|i-j|\le l_0$ the $L^2$ bound suffices, also for $T$, since $|\alpha|\|DD\|_{L^2(A_i)}\le C2^{-i}\|f\|_{L^1}\le C2^{j-i}\|f\|_{L^2}$. $v$ solves the homogeneous problem inside and outside $A_j$. The estimate of Lemma~\ref{laurent}, scaled to $A_i$, bounds $\|T_m\|_{L^2(A_i)}$ for every $m$ by $C\|Dv\|_{L^2}$ on a neighbourhood of $A_i$ of fixed ratio. This tends to $0$ as $i\to\mp\infty$ because $Dv\in L^2$, while $\|T_m\|_{L^2(A_i)}$ is proportional to $2^{i(m+1)}$. So only powers $m\ge0$ occur inside and only $m\le-2$ outside. Apply the estimate of Lemma~\ref{laurent}, after scaling, in a half-annulus of fixed ratio next to $A_j$, and continue the terms $T_m$ by homogeneity. The sums converge geometrically for $|i-j|\ge l_0$ and give the decay with constants that do not depend on $v,i,j$; note that a term of degree $m$ has $L^2(A_i)$-norm proportional to $2^{i(m+1)}$. For $L=\mathsf S,\mathsf R$ let $\xi_R$ be divergence-free with $\xi_R=Lx$ for $|x|<R$, $\xi_R=0$ for $|x|>4R$ and $|D\xi_R|\le C$ (take the quadratic stream function of $Lx$ times a cut-off function). Then $\int f:L=\int Q(Dv,D\xi_R)$ for large $R$. On the right side one integrates by parts in $|x|<R$; as $R\to\infty$ the terms of degree $m\le-3$ contribute $O(1/R)$, and by \eqref{pair} the others give $-\alpha$ for $\mathsf S$ and $a\alpha'$ for $\mathsf R$. So $\alpha=-\int f:\mathsf S$ and $\alpha'=\frac1a\int f:\mathsf R$, where $\mathsf S,\mathsf R$ also denote the constant gradients.
+\end{proof}
+
+\subsection{Step 1: gluing by generating functions}
+Consider a half-annulus or a tail $\{|x|>\rho\}\cap H_2$ in which $|Du|\le\frac14$. Two of its points $p,q$ with the same $z$ are joined in it by a curve of length at most $\frac\pi2|p-q|$, so $|u(p)-u(q)|\le\frac\pi8|p-q|$ and $(x,z)\mapsto(\psi_x,z)$ is injective. The region and its image are simply connected. We use the coordinates $(\bar x,z)$, $\bar x=\psi_x$, instead of $(x,z)$. An area-preserving map $\id+u$ satisfies $\dd x\wedge\dd z=\dd\psi_x\wedge\dd\psi_z$, so the form $x\dd z+\psi_z\dd\bar x$ is closed, and there is a function $s(\bar x,z)$ with
+\begin{equation}\label{gen}
+x=\bar x+s_z,\qquad \psi_z=z+s_{\bar x},\qquad\text{i.e. } (u_x,u_z)=(-s_z,s_{\bar x}) .
+\end{equation}
+Conversely, every $s$ with small second derivatives gives an area-preserving map, without any further condition. The free surface is $z=0$ in these coordinates too. Put $v=(-s_z,s_{\bar x})$, which is divergence-free. Then the energy \eqref{Eq} of the region becomes
+\begin{equation}\label{F}
+\int e(D^2s)\dd\bar x\dd z,\qquad e(D^2s)=q(Dv)+O(|D^2s|^3),
+\end{equation}
+with a smooth $e$. (Smoothness of the maps in a neighbourhood of $\overline{H_2}$ is kept by extending $s$ smoothly across $z=0$.) In particular, if $|Du|$ is small on all of $H_2$, then $E\ge\frac c2\|D^2s\|^2_{L^2}$ by Lemma~\ref{coer}. Two maps with generating functions $s$, $\tilde s$ in a half-annulus $\{\rho<|x|<M\rho\}$, $M\ge2$ fixed, are glued by $\theta s+(1-\theta)\tilde s$ with a cut-off function $\theta$, chosen such that $\theta(1-\theta)$ is the square of a smooth function (for example $\theta=\sin^2\beta$ with $\beta$ smooth). Here the strains are assumed so small that, after translations of the images, $|u|\le\frac1{10}\rho$ in the half-annulus for both maps. Then a slightly smaller half-annulus in the coordinates $(\bar x,z)$ is contained in the domains of both $s$ and $\tilde s$, and $\theta$ is constant near its two ends. The result is smooth and area-preserving, and it is near the identity there, up to a translation, if $D^2s$, $D^2\tilde s$, $\rho^{-1}D(s-\tilde s)$ and $\rho^{-2}(s-\tilde s)$ are small.
+
+\subsection{Step 2: bounds and compactness}
+From $E(\psi_n)\to0$ and $2|\int\det Du|\le2\|\nabla u_x\|\|\nabla u_z\|$ we get $\int|Du_n|^2\le C$. Translating the image, we may assume that $u_n$ has mean zero in a fixed half-annulus $A_{J_0}$ where $\omega$ is small; $b_n$ is translated too. By \eqref{Eq}, $E$ depends only on $Du$, so translations of the image do not change it. Below, ``in $\mathcal A_2$'' means in $\mathcal A_2$ up to a translation of the image, and $E\ge0$ holds for such maps.
+
+\emph{$\psi_n$ maps bounded sets into bounded sets, uniformly in $n$.} Let $K_n=|b_n|$. On $\partial B_{2^{J_0}}$ we have $|u_n|\le C$. If $K_n$ were large, then, going inward along segments from this half-circle, $|\psi_n-b_n|\ge K_n/2$ would persist, since the gradient is at most $\omega(K_n/2)$ as long as this holds. Then $|Du_n|$ would be small on all of $H_2$ and $E(\psi_n)\ge c$ by Step 1, a contradiction. So $K_n\le C$, and the same argument along segments bounds $\psi_n$ on $B_{2^{J_0}}$. For $|x|\ge2^{J_0}$ we have $|u_n(x)|\le C+C\int_{2^{J_0}}^{|x|}\omega=o(|x|)+C$.
+
+Consequently, for $\rho$ large, maps obtained by gluing as in Step 1 in $\{\rho<|x|<M\rho\}$ from two maps $\psi_n,\psi_m$ (or $\psi_n$ and the identity) are injective. By the last estimate $|Ds_n|\le C+o(|x|)$ in the tail, so $\rho^{-1}|D(s_n-s_m)|$ and, after subtraction of a constant, $\rho^{-2}|s_n-s_m|$ are small on the gluing region, uniformly in $n,m$. Hence the glued maps have small strain there and satisfy the same estimate $|u|\le C+o(|x|)$. Outside a fixed ball $B$ they are injective, because the strain there is small and any two points are joined outside $B$ by a curve of length at most $C$ times their distance. The image of $B$ stays in a fixed ball $B'$, and by this estimate there is a fixed $R'$ such that points with $|x|>R'$ are mapped outside $B'$. If $\rho>R'$, the glued map equals the injective map $\psi_n$ for $|x|\le R'$, so no point outside $B$ has the same image as a point of $B$. So the glued maps belong to $\mathcal A_2$, and $E\ge0$ for them.
+
+\emph{Strong convergence.} In the tail let $s_n$ be the generating functions; $|D^2s_n|\le2\omega$. For a subsequence $s_n\to s$ in $C^1_{\rm loc}$ after subtraction of constants. Glue $\psi_n$ (inside) with $\psi_m$ (outside), and $\psi_m$ (inside) with $\psi_n$ (outside), with the same $\theta$. The sum of the two energies is nonnegative. With $d=s_n-s_m$ and Taylor's formula, in which $D^2e=D^2q+O(\omega)$,
+\[ 0\le E(\psi_n)+E(\psi_m)-2\int\theta(1-\theta)q(D\nabla^\perp d)+C\int\theta(1-\theta)\,\omega|D^2d|^2+o(1), \]
+where $o(1)$ comes from the terms with $d$ and $\nabla d$. By the choice of $\theta$ we have $\theta(1-\theta)=\phi^2$ with $\phi$ smooth. Then $\int\phi^2q(D\nabla^\perp d)=\int q(D\nabla^\perp(\phi d))+o(1)$, and by Lemma~\ref{coer} this is at least $c\int\phi^2|D^2d|^2-o(1)$. We take $\rho$ so large that $C\omega\le c/2$ on the gluing region; then the error term with $\omega$ is absorbed, and $\int\phi^2|D^2d|^2\to0$. So $D^2s_n\to D^2s$ in $L^2_{\rm loc}$ of the tail. 
+
+\emph{Equation.} For $t\in C_c^\infty$ supported in the tail, up to $z=0$, the function $s_n+\tau t$ gives an admissible map for small $|\tau|$, and $E\ge0$. A nonnegative function $g$ with $|g''|\le C$ near $0$ satisfies $|g'(0)|\le C\sqrt{g(0)}$ if $g(0)$ is small. As $E(\psi_n)\to0$, the first variation therefore tends to $0$. In the limit $v=\nabla^\perp s$ satisfies
+\begin{equation}\label{EL}
+\int Q(Dv,D\varphi)=\int f:D\varphi,\qquad \varphi=\nabla^\perp t,\qquad |f|\le C|D^2s|^2\le C\omega|D^2s| .
+\end{equation}
+
+\emph{No energy at infinity.} Gluing $\psi_n$ with the identity in $A_i\cup A_{i+1}$ in the two possible ways splits $E(\psi_n)$ into the energies of an inner map and of an outer map, up to $C\|Du_n\|^2_{L^2(A_i\cup A_{i+1})}$ (use Poincar\'e's inequality after subtraction of an affine function from $s_n$, that is, after a translation). Both energies are nonnegative and the outer one is at least $c\int|Du_n|^2$ over $\{|x|>2^{i+2}\}$. Hence
+\begin{equation}\label{noesc}
+\int_{|x|>2^{i+2}}|Du_n|^2\le C\bigl(E(\psi_n)+\|Du_n\|^2_{L^2(A_i\cup A_{i+1})}\bigr).
+\end{equation}
+
+\subsection{Step 3: decay}
+Let $x_i=\|D^2s\|_{L^2(A_i)}$, $i\ge J$, where $A_i$ is taken in the coordinates $(\bar x,z)$; we write $\omega(2^j)$ for the bound of the strain there, that is, $\omega(c2^j)$. Let $\chi$ be a cut-off function that is $0$ near the inner end of the tail and $1$ for $|x|\ge2^{J}$. The field $\tilde v=\nabla^\perp(\chi s)$ satisfies $D\tilde v\in L^2$, since $\int|Du_n|^2\le C$ and $D^2s$ is a weak limit, and $\int Q(D\tilde v,D\varphi)=\int\chi f:D\varphi+\ell(t)$, where $\ell$ contains $t,\nabla t,D^2t$ only in a bounded set. Testing with $t=\zeta_M\cdot$(affine), where $\zeta_M$ is a logarithmic cut-off function, so that $\|D^2t\|_{L^2}\to0$ as $M\to\infty$, we see that $\ell$ vanishes on affine functions. By Poincar\'e's inequality $\ell$ is therefore bounded by the $L^2$-norm of $D^2t$ on a bounded set, and by Riesz' theorem $\ell(t)=\int f_0:D\varphi$ with $f_0\in L^2$ supported in finitely many $A_j$. Below, $f_0$ and the part of $\chi f$ in the $A_j$ with $j<J$ are split into these finitely many pieces; by Lemma~\ref{dy} they contribute the term $C_J2^{-i}$. The equation extends from $t$ of compact support to all $t$ with $D^2t\in L^2$: subtract from $t$ its affine approximation on $\{M<|x|<2M\}$ and cut off there; by Poincar\'e's inequality the error, including the part of $t$ that is cut off, is at most $C\|D^2t\|_{L^2(|x|>M)}\to0$. By uniqueness $\tilde v=\mathcal G(\chi f+f_0)$. Lemma~\ref{dy} gives
+\begin{equation}\label{rec}
+x_i\le C_J2^{-i}+C\sum_{j\ge J}2^{-|i-j|}\omega(2^j)\,x_j .
+\end{equation}
+Multiply by $2^{\gamma\min(i,K)}$, $\gamma=\frac34$, and take the supremum. For $J$ large the sum is absorbed, uniformly in $K$, and so $x_i\le C2^{-3i/4}$. Now use the second part of Lemma~\ref{dy}, with $\|f\|_{L^1(A_j)}\le Cx_j^2$, which is summable. For $y_i=2^ix_i$,
+\[ y_i\le C+C\sum_{j\ge J}2^{-|i-j|}\omega(2^j)y_j,\qquad y_i\le C2^{i/4}. \]
+Iterating this inequality ($\omega$ small, the kernel acts with norm $<\frac12$ on sequences bounded by $C2^{i/4}$ and on bounded sequences) we obtain $y_i\le C$. Moreover the coefficients $\alpha,\alpha'$ converge as $i\to\infty$, and the remaining part is at most $C2^{-i}+C\sum_j2^{-|i-j|}\omega(2^j)y_j\to0$. So there are $\alpha,\alpha'$ with
+\begin{equation}\label{asy}
+2^i\bigl\|Du-\alpha DD-\alpha'DD'\bigr\|_{L^2(A_i)}\to0,\qquad \|Du\|_{L^2(A_i)}\le C2^{-i} .
+\end{equation}
+Here $u$ is the limit of $u_n$ in the tail. (The change between $x$ and $\bar x$ is of higher order.) By \eqref{noesc}, $\limsup_n\int_{|x|>R}|Du_n|^2\le CR^{-2}$.
+
+\subsection{Step 4: the coefficients}
+Let $L=\mathsf S$ or $\mathsf R$, and let $\xi$ be smooth, divergence-free, of compact support, equal to $Lx$ for $|x|<R$, with $|D\xi|\le C$, $|D^2\xi|\le C/R$ and $\xi=0$ for $|x|>4R$. Let $\Phi_t$ be the flow of $\xi$. As $E(\Phi_t\circ\psi_n)\ge0$ for both signs of $t$ and $E(\psi_n)\to0$, the derivative at $t=0$ tends to $0$, as in Step~2. With $U=Du_n$, $G=D\xi(\psi_n)$ it is twice
+\[ I=\int Q(U,G)+\int Q(U,GU). \]
+In the second integral $G=L$ except for $|x|>cR$, where $\int|U|^2\le CR^{-2}$. One has $\operatorname{cof}U:LU=\operatorname{tr}L\,\det U=0$, and $\mathsf wU:LU$ equals $a|\nabla u_x|^2-|\nabla u_z|^2$ for $L=\mathsf S$ and $0$ for $L=\mathsf R$. In the first integral we may replace $G$ by $D\xi(x)$ with an error that tends to $0$ as $R\to\infty$, by \eqref{asy}. We write $Q(U,D\xi)=Q(D\xi,U)$. For $|x|<R$ this is $(a+3)\partial_xu_x-2\operatorname{div}u$ if $L=\mathsf S$, and $(1-a)\partial_xu_z$ if $L=\mathsf R$. We add $2\operatorname{div}u$ on all of $H_2$ in the first case and use $\int\operatorname{div}u=-\int\det U$. What remains depends, after an integration by parts in $B_R$, only on $u$ for $|x|\ge R$. By \eqref{asy} and \eqref{pair} it tends to $-\alpha$ and to $a\alpha'$, respectively. So, letting $n\to\infty$ and then $R\to\infty$,
+\[ \alpha=\lim_n\int\bigl(a|\nabla u_x|^2-|\nabla u_z|^2+2\det Du\bigr)=2a,\qquad \alpha'=0 , \]
+because $\int(a|\nabla u_x|^2+|\nabla u_z|^2-2\det Du)=E(\psi_n)\to0$ and $\int|\nabla u_x|^2=1$.
+
+\subsection{Step 5: the three-dimensional map}
+Let $\Lambda=2^i$ be large and $k=1/\Lambda$. Constants $C$ do not depend on $\Lambda$; $n\ge n(\Lambda)$ is chosen last.
+
+\emph{Cutting the tail.} Glue $\psi_n$, translated so that $u_n$ has mean $0$ in $A_i$, with the identity in $A_i$. By \eqref{asy} the result $\hat\psi=\id+\hat u\in\mathcal A_2$ satisfies $\|D\hat u\|_{L^2(A_i)}\le C/\Lambda$, and as the outer part of $\psi_n$ has nonnegative energy up to $C/\Lambda^2$,
+\begin{equation}\label{hatE}
+E(\hat\psi)\le Ck^2 .
+\end{equation}
+This translation and the one of Step~2 differ by at most $C$, independently of $\Lambda$: by \eqref{asy} and the strong convergence, $\|Du_n\|_{L^2(A_j)}\le C2^{-j}$ for $J\le j\le i$ if $n\ge n(\Lambda)$, so by Poincar\'e's inequality the means of $u_n$ over $A_j$ and $A_{j+1}$ differ by at most $C2^{-j}$, which is summable.
+
+\emph{Modulated size.} Let $\sigma(y)=1+\frac12\cos ky$ and
+\[ \Psi_0(x,y,z)=\bigl(\sigma\hat\psi_x(\tfrac x\sigma,\tfrac z\sigma),\ y,\ \sigma\hat\psi_z(\tfrac x\sigma,\tfrac z\sigma)\bigr). \]
+It is injective with determinant $1$. Its far field is $P(y)D$ up to smaller terms, with $P=2a\sigma^2$.
+
+\emph{Correction of the far field.} Let
+\begin{equation}\label{W}
+W=-\frac1{\pi(1-r)\varkappa}\ln\frac{r^2x^2+z^2}{x^2+z^2},\qquad\text{so that } a\Delta W=\pi_D,\quad \partial_zW=0\text{ on }z=0,\ x\neq0 .
+\end{equation}
+$W$ is homogeneous of degree $0$. Let $\widetilde W=\zeta W$, where $\zeta(|x|)=1$ for $2R_1<|x|<\Lambda$ and $\zeta=0$ for $|x|<R_1$ and $|x|>2\Lambda$, with $|\zeta^{(j)}(\rho)|\le C_j\rho^{-j}$; $R_1$ is fixed and large. There is a planar field $V$, smooth away from the positive $z$-axis, with
+\[ \operatorname{div}V=-\widetilde W,\quad V=0\text{ for }|x|<R_1\text{ and }|x|>4\Lambda,\quad |D^jV|\le C_j|x|^{1-j}\ (j=0,1,\dots) \]
+in every sector that avoids the positive $z$-axis. In polar coordinates $(\rho,\vartheta)$ on the plane without the positive $z$-axis let $m(\rho)=\int_0^\rho\zeta(t)t\dd t$ and $B'(\vartheta)=W(\vartheta)$, $B(-\frac\pi2)=0$, and take
+\[ V=-\frac{m(\rho)}\rho W(\vartheta)\,e_\rho\quad(\rho\le2\Lambda),\qquad V=-\frac1\rho\,\partial_\vartheta\bigl(\kappa m(2\Lambda)B\bigr)e_\rho+\partial_\rho\bigl(\kappa m(2\Lambda)B\bigr)e_\vartheta\quad(\rho\ge2\Lambda), \]
+where $\kappa(\rho)$ is a cut-off function, $\kappa=1$ near $2\Lambda$ and $\kappa=0$ for $\rho\ge4\Lambda$, with $|\kappa^{(j)}|\le C_j\Lambda^{-j}$. The second field is divergence-free. At $\rho=2\Lambda$ all derivatives of the two fields agree, because $\zeta$ vanishes to all orders there. Now
+\[ \xi=(P''V_x,\ P'\widetilde W,\ P''V_z) \]
+is divergence-free, vanishes for $|x|<R_1$, and satisfies $|D^j\xi|\le C_jk/|x|^j$ for $j=0,1,2,3$, where $|x|$ is the distance from the $y$-axis; here $k|x|\le4$ on the support of $\xi$ is used. For $R_1$ large, by (H), Step~2 and the bound for the translation, $\Psi_0(\overline H)$ and the trajectories of $\xi$ that start there lie, for $|x|\ge R_1/2$, in $\{z\le\frac12|x|\}$, so $\xi$ is needed only in this set. Let $\Phi$ be its flow at time $1$ and
+\[ \Psi=\Phi\circ\Psi_0 . \]
+
+\emph{Ends.} $\Psi$ is periodic in $y$. We use $M$ periods; then $\sigma$ is continued by a smooth function with values in $[\frac12,\frac32]$ that becomes constant $1$ and satisfies $|\sigma^{(j)}|\le C_jk^j$, so that $\xi$ keeps its bounds (the formulas for $P$ and $\xi$ hold for any $\sigma(y)$, and $\xi=0$ where $\sigma$ is constant), and then $\hat\psi$ is replaced by its restrictions to half-planes $\{z<-\mu(y)\}$, moved up by $\mu(y)$, with $\mu$ growing smoothly until $\hat u$ is no longer seen. This costs an energy that depends on $\Lambda$ and $n$ but not on $M$. So Theorem~\ref{gap} follows if the energy of one period is negative for some $\Lambda$ and $n$.
+
+\subsection{Step 6: the energy of one period}
+Let $\langle\cdot\rangle$ be the integral over one period in $y$. We show that
+\begin{equation}\label{final}
+E_a(\Psi)\le\langle P'^2\rangle\bigl(c_0+o(1)\bigr)\ln\Lambda+C\langle k^2\rangle,\qquad
+c_0=-\frac{(1-r^2)(r^2+2r-1)}{2\pi\varkappa^2},
+\end{equation}
+where $o(1)\to0$ if first $n\to\infty$ and then $\Lambda\to\infty$. Since $\langle P'^2\rangle\ge c\langle k^2\rangle$ and $c_0<0$ for $\sqrt2-1<r<1$, this is negative for large $\Lambda$.
+
+\emph{Energy of $\Psi_0$.} It is $\langle\sigma^2\rangle E(\hat\psi)+\langle\sigma^2\sigma'^2\rangle\int(a g_x^2+g_z^2)$ with $g=\hat u-(x\cdot\nabla)\hat u$. The first term is at most $C\langle k^2\rangle$. By \eqref{asy}, $\hat u=2aD+o(1/|x|)+O(1/\Lambda)$ and $g=4aD+o(1/|x|)+O(1/\Lambda)$ in the mean square sense on the half-annuli $A_j$, $j<i$ (the constant of order $1/\Lambda$ comes from the normalization of the translation in $A_i$ and contributes only $O(1)$ to the integral), and $\int|g|^2\le C$ over bounded sets. As $P'=4a\sigma\sigma'$, the second term is
+\[ \langle P'^2\rangle\Bigl(\int_{-\pi}^0(aD_x^2+D_z^2)\dd\vartheta+o(1)\Bigr)\ln\Lambda+C\langle k^2\rangle , \]
+where the integral is taken on the unit half-circle.
+
+\emph{First variation.} Let $U=D\Psi_0-I$, $G=D\xi(\Psi_0)$, $\mathsf w=\operatorname{diag}(a,a,1)$. Because $E_a(\id+u)=\int(\mathsf w Du:Du+2\partial_zu_z)$ and $\int\partial_z(\xi_z\circ\Psi_0)=\int\operatorname{tr}(G+GU)=\int\operatorname{tr}(GU)$, the derivative of $E_a(\Phi_t\circ\Psi_0)$ at $t=0$ is
+\[ 2\int\bigl(\mathsf wU:G+\operatorname{tr}(GU)+\mathsf wU:GU\bigr). \]
+On the support of $\xi$ we have, in the mean square sense on half-annuli, $U=O(|x|^{-2})$ for the planar entries and $O(k/|x|)$ for the entries $\partial_y$. Therefore, up to $C\langle k^2\rangle$, only two contributions remain.
+\begin{itemize}
+\item The planar entries of $G$ are $P''DV$. Their contribution is $2\langle PP''\rangle\int(\mathsf wDD+DD^T):DV+o(\ln\Lambda)\langle k^2\rangle$. As $\operatorname{div}D=0$, we have $DD^T=-\operatorname{cof}DD$, and by the equation for $D$ the integral is $\int\pi_D\operatorname{div}V=-\int\pi_D\widetilde W$. After an integration by parts in $y$ this gives $+2\langle P'^2\rangle\int\pi_D\widetilde W$.
+\item The term $\operatorname{tr}(GU)$ contains $\partial_y(\Psi_0)_x\,\partial_x\xi_y+\partial_y(\Psi_0)_z\,\partial_z\xi_y$, and $\partial_y\Psi_0=P'D+\dots$. This gives $2\langle P'^2\rangle\int D\cdot\nabla\widetilde W$.
+\end{itemize}
+
+\emph{Second variation.} Half of the second derivative of $E_a(\Phi_t\circ\Psi_0)$ is, up to terms bounded by $C\langle k^2\rangle\int_{|x|>c}|x|^{-3}\dd x$,
+\[ \int\bigl(\mathsf wD\xi:D\xi+\operatorname{div}(\xi\cdot\nabla\xi)\bigr)=\int\bigl(\mathsf wD\xi:D\xi+\operatorname{tr}(D\xi)^2\bigr)
+=\langle P'^2\rangle\int a|\nabla\widetilde W|^2+O(\langle k^2\rangle), \]
+because the other terms are bounded by $Ck^4$ on a region of area $C\Lambda^2$. Here the divergence is first reduced to $\operatorname{tr}(D\xi)^2$, and then $D\xi$ is evaluated at $x$ instead of $\Psi_0(x)$; the error on $A_j$ is at most $Ck^22^{-2j}$ per unit length in $y$.
+
+\emph{Third derivative.} Let $\eta_1=\xi\cdot\nabla\xi$, $\eta_2=\xi\cdot\nabla\eta_1$ and $U_t=D(\Phi_t\circ\Psi_0)-I$. The third derivative of the energy is
+\[ 2\int\bigl(\mathsf wU_t:D(\eta_2\circ\cdot)+3\,\mathsf wD(\xi\circ\cdot):D(\eta_1\circ\cdot)+\operatorname{tr}D(\eta_2\circ\cdot)\bigr), \]
+with all fields composed with $\Phi_t\circ\Psi_0$. We have $|D\eta_1|\le Ck^2/|x|^2$ and $|D\eta_2|\le Ck^3/|x|^3$. So it is at most $C\langle k^3\rangle\int_{|x|>R_1/2}|x|^{-3}\dd x\le C\langle k^3\rangle$; the factors $U_t$ are square integrable with the bounds given above.
+
+\emph{Sum.} All integrands in the leading terms are homogeneous of degree $-2$, and the cut-off regions contribute $O(1)$. On the unit half-circle let $W=W(\vartheta)$. By \eqref{D} the field $D$ is radial, so $D\cdot\nabla W=0$. By \eqref{W}, $a W''=\pi_D$ and $W'=0$ at both ends, so $2\int\pi_DW=-2a\int W'^2$. Hence the coefficient of $\langle P'^2\rangle\ln\Lambda$ is
+\[ c_0=\int_{-\pi}^0\bigl(aD_x^2+D_z^2+a W'^2+2\pi_DW\bigr)\dd\vartheta=\int_{-\pi}^0\bigl(aD_x^2+D_z^2-aW'^2\bigr)\dd\vartheta . \]
+With $W'=-\frac{2(1+r)}{\pi\varkappa}\,\frac{\sin\vartheta\cos\vartheta}{r^2\cos^2\vartheta+\sin^2\vartheta}$ this is an elementary integral with the value in \eqref{final}. (It was computed with a computer algebra system and compared with numerical integration; program \texttt{check\_gap\_constant.py}.) This proves \eqref{final} and Theorem~\ref{gap}. \qed
+
+\emph{Size of the gain and of the second displacement.} This is used only for the comparison with \cite{Ma} in Section~\ref{sec:intro}. Except for the term $\langle\sigma^2\rangle E(\hat\psi)\ge0$, the energy was computed and not only estimated from above, so $E_a(\Psi)\ge-C\langle k^2\rangle\ln\Lambda$. The second displacement is $P'\widetilde W$ up to smaller terms, so $\int|\nabla\Psi_y-e_y|^2=\langle P'^2\rangle\bigl(\int_{-\pi}^0W'^2\dd\vartheta+o(1)\bigr)\ln\Lambda$, while $\int|\nabla(\Psi_x-x)|^2$ is of the order of the length $\langle1\rangle$ of the period. So the gain and the share of the second displacement are both of order $k^2\ln\Lambda$.
+
+\begin{remark}
+The condition $r>\sqrt2-1$ is $\lambda_c>0.64359\ldots$, which follows from the proved bound $\lambda_c>0.6474$ \cite{Song}. A Fourier calculation, in which the linear far field is optimized for both loads that the crease exerts under slow modulation (the dipole in $x$ and the load along $y$ given by $P'$), gives instead of $c_0$ the smaller constant $c_0-\frac{(1-r)^2(r^2+2r-1)^2}{4\pi r^2\varkappa^2}=-\frac{(1-r)(r^2+2r-1)}{4\pi r^2\varkappa}$, with the same sign condition. We state this constant only for comparison, without a derivation; it is not used.
+\end{remark}
+\begin{remark}
+Condition \textup{(H)} is used for the bound on the images of bounded sets, and for the smallness of the nonlinear terms in the tail in Steps~1--3 (gluing, strong convergence, \eqref{EL}, \eqref{noesc}, \eqref{rec}), and again in Step~5 for the gluing in $A_i$ and for the position of $\Psi_0(\overline H)$. The essential obstacle to removing it is the gluing. If only $\int|Du_n|^2$ is small in a half-annulus, narrow bands of large shear may cross it, and we do not know how to remove them with an area-preserving map at a comparable cost.
+\end{remark}
+
+\section{Verification}\label{sec:ver}
+\subsection{Which computations the proof uses}
+\begin{center}\footnotesize
+\begin{tabular}{lll}\toprule
+statement&program&arithmetic\\\midrule
+boundary coefficients, $U\ge-1$, $J_2\ge0$, defect&\texttt{export\_map.py}&rational, 60 digits for $e^s$\\
+the same, second program&\texttt{surface.py}&rational, balls for $e^s$\\
+surface inequalities \eqref{surf}&\texttt{smooth\_surface.py}&rational\\
+$|J-1|\le0.72$, $J'>0$, Proposition~\ref{energy}&\texttt{energy.cpp}&double, error bounds\\
+second energy bound, $a=0.18$ only&\texttt{energy\_second.py}&double, error bounds\\
+\eqref{D}, \eqref{W}, constant $c_0$ in \eqref{final}&\texttt{check\_gap\_constant.py}&symbolic\\\bottomrule
+\end{tabular}
+\end{center}
+Each program stops with an error if one of the properties listed for it fails; for Proposition~\ref{energy} the property tested is $E_a<0$ at the given $a$, and the value is printed. The bounds for the rounding errors and the precision of the library are not tested by the programs. The proof assumes that the compiler and processor follow IEEE double-precision arithmetic and that the library \texttt{mpmath} computes $e^s$, $\sin$, $\cos$ and Bessel functions to the requested precision up to a negligible error. The programs are not formally verified.
+
+\subsection{Further checks, not part of the proof}
+Products, differences, scaling, integrals, end values, reciprocals and inverse square roots in \texttt{energy.cpp} were compared with quadruple precision in random tests (\texttt{unit\_test.cpp}); no enclosure failed. The map \eqref{star} was also programmed as a function, with standard spline routines and numerical integration, and differentiated by finite differences at seven points (\texttt{fd\_check.py}): $|\det D\psi^*-1|\le2\cdot10^{-10}$, and the energy density agrees with \eqref{E} to $2\cdot10^{-8}$. For the remark at the end of Section~\ref{sec:gap}, the response of the linearized half-space to the two loads was compared with a direct solution (\texttt{check\_log\_coefficient.py}); the step from there to the constant in the remark was done by hand only. The coefficients were found by a finite element computation followed by an optimization in the spline space; how they were found has no influence on the proof.
+
+\subsection{Code}
+The data, the programs, their output and a work log accompany this paper. They are available at \url{https://github.com/ssong26/Finite_Length_Crease}.
+
+\section*{Human and AI contributions}
+The author chose the problem and the direction of the work: first the size of a possible gap, then a rigorous lower bound for $A_3$, then a further attempt at $A_3>A_2$. The mathematics was found by an AI system, Claude Opus 5.6 (Anthropic), used through Claude Code. It found the test map and the argument of Section~\ref{sec:gap}, wrote the proofs and the programs, searched the literature and drafted the manuscript.
+
+The proof of Theorem~\ref{main} (then with $0.180$ in place of $0.1816$) was reviewed by the same model in a separate session, which also wrote \texttt{energy.cpp}, \texttt{export\_map.py}, \texttt{unit\_test.cpp} and \texttt{fd\_check.py}. The review found that an earlier version used one symbol for two classes of maps, and that the smooth approximation had a gap: the Jacobian could jump at the spline knots when the axis was changed. The reviewing session proposed the additional smoothing in $y$ (Step 2 of Section~\ref{sec:smooth}), and checked the corrected text again; that check is therefore not fully independent. Section~\ref{sec:gap} was written later. It was reviewed by another instance of the same model that had only the text and the check program and had not seen the derivation. This review found no error that affects Theorem~\ref{gap}. It asked for a more precise statement of (H) and for several missing justifications, and supplied the explicit field $V$ and the estimate of the third derivative in Steps~5 and 6. After some changes, a further Claude agent examined the whole paper in a stress test, with only an anonymous version of the text and the programs. It reproduced the numerical bounds and found no error that affects the theorems. It pointed out missing reasons in Section~\ref{sec:smooth}, an inexact account of \cite{Ma}, and program checks that were printed but not enforced. After these were corrected, three more Claude agents, again with only the anonymous text and the programs, examined all sections and then the rewritten passages. They found no error that affects the theorems, but two false statements in the justification of the volume correction and further missing reasons in the proofs. These were corrected too. Then the anonymous version was tested by Codex (GPT-6.3 Astra Light, OpenAI). It did not refute either theorem; with its own numerical integration it obtained the value in Proposition~\ref{energy} within the stated error, and it asked for a complete account of the rounding errors, a fixed annulus in (C), a correct error term in Step~3 of Section~\ref{sec:gap} and a proof of the estimate in Lemma~\ref{laurent}. A further anonymous Claude agent examined these changes and found that the rounding bound for products in \texttt{energy.cpp} counted too few operations. The bound was corrected and the program was run again; the error in Proposition~\ref{energy} grew from $0.00088$ to $0.00092$. One more anonymous Claude agent checked the corrected bound and the new run, confirmed both, and asked for some further short justifications, which were added and have not been reviewed again. The author has not checked the proof, the programs or the text in detail. The paper has not been peer reviewed. The author takes responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{CY} L.~Chen, S.~Yang, How can a finite elastic crease relax at fixed contact length?, preprint, \href{https://arxiv.org/abs/2612.29996}{arXiv:2612.29996} (2026).
+\bibitem{Ma} Y.~Ma, A frequency-independent obstruction to three-dimensional crease gains, Physics Commons, submission \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/13021}{\#13021} (2026).
+\bibitem{Ma2} Y.~Ma, A scale-by-scale tail obstruction at the sharp half-plane crease threshold, Physics Commons, submission \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/13055}{\#13055} (2026).
+\bibitem{Song} S.~Song, Rigorous two-sided bounds on the critical strain for creasing of a neo-Hookean half-plane, preprint (2026), \href{https://doi.org/10.5281/zenodo.25632411}{doi:10.5281/zenodo.25632411}.
+\bibitem{Xie} Z.~Xie, The three-dimensional folding quotient is at most 0.81, Physics Commons, submission \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/15606}{\#15606} (2026).
+\bibitem{ZC} X.~Zhang, Z.~Cui, Can a three-dimensional crease beat a straight fold?, note (2026), \url{https://github.com/DelicateNorman/fold-dimension}, commit \texttt{3883da9}.
+\bibitem{PC} X.~Zhang, Z.~Cui, Can three-dimensional surface folding lower the energy before any straight crease can?, Physics Commons, problem \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-091087/}{PC-91087} (2026).
+\end{thebibliography}
+\end{document}

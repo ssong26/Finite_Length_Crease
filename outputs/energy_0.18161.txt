@@ -1,0 +1,10 @@
+y0  E -97.89187875 +- 4.66e-06 | annulus 1.354e-02 +- 8.5e-06 | |J-1|<=0.190 rem(1/J) 5.8e-08 rem(density) 2.8e-07 | D(R_out end) sup 4.3e-08
+y1  E -47.91686796 +- 6.96e-06 | annulus -7.570e-02 +- 8.5e-06 | |J-1|<=0.184 rem(1/J) 2.1e-07 rem(density) 6.7e-07 | D(R_out end) sup 4.3e-08
+y2  E 8.11865280 +- 1.62e-04 | annulus 1.134e-01 +- 8.5e-06 | |J-1|<=0.253 rem(1/J) 1.8e-05 rem(density) 1.1e-04 | D(R_out end) sup 4.3e-08
+y3  E 34.16915051 +- 4.93e-04 | annulus -3.546e-02 +- 9.9e-06 | |J-1|<=0.418 rem(1/J) 2.3e-04 rem(density) 1.3e-02 | D(R_out end) sup 4.2e-08
+y4  E 44.70007898 +- 9.48e-05 | annulus -4.740e-02 +- 1.4e-05 | |J-1|<=0.515 rem(1/J) 5.3e-05 rem(density) 1.2e-03 | D(R_out end) sup 4.2e-08
+y5  E 42.41819925 +- 2.86e-05 | annulus 8.350e-02 +- 2.1e-05 | |J-1|<=0.713 rem(1/J) 9.7e-04 rem(density) 8.5e-03 | D(R_out end) sup 4.2e-08
+y6  E 16.36909544 +- 1.62e-05 | annulus -3.881e-02 +- 3.5e-05 | |J-1|<=0.233 rem(1/J) 2.6e-06 rem(density) 1.2e-05 | D(R_out end) sup 4.2e-08
+g(L) enclosure: center -2.65e-10 radius 6.51e-07 (should contain 0)
+RESULT a=0.18160999999999999  E*/4 = -0.02053263 +- 9.118e-04  => upper bound -0.019621
+PASS

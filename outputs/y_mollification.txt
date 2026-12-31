@@ -1,0 +1,9 @@
+k=1   max|J_k-J|=3.93e-03  max|J_y| in layer=5.682e-03  control |W_yy(0)|=5.42e-02
+k=2   max|J_k-J|=2.19e-03  max|J_y| in layer=6.854e-03  control |W_yy(0)|=6.61e-02
+k=4   max|J_k-J|=1.18e-03  max|J_y| in layer=7.486e-03  control |W_yy(0)|=9.41e-02
+k=8   max|J_k-J|=6.09e-04  max|J_y| in layer=7.853e-03  control |W_yy(0)|=1.50e-01
+k=16  max|J_k-J|=3.10e-04  max|J_y| in layer=8.043e-03  control |W_yy(0)|=2.63e-01
+k=32  max|J_k-J|=1.56e-04  max|J_y| in layer=8.138e-03  control |W_yy(0)|=4.89e-01
+axis map, beta=.5, y-knot 12, R=.008, Th=1.4, k=None: J(y+)-J(y-)=-6.2e-05
+axis map, beta=.5, y-knot 12, R=.008, Th=1.4, k=2: J(y+)-J(y-)=+4.4e-11
+axis map, beta=.5, y-knot 12, R=.008, Th=1.4, k=8: J(y+)-J(y-)=+1.4e-10

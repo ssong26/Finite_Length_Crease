@@ -1,0 +1,2 @@
+1+V_y>=0.7: True  J2>=0.5 outside: True  1+U>=0.5 outside: True  outer elements 38
+PASS

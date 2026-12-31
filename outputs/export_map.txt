@@ -1,0 +1,11 @@
+stored V,W at xi=0 already tied: False
+U=0 at Theta=0 True | V=0 at y=0 True
+outer R: value+slope zero True | y=L value+slope zero True
+V,W Theta-independent at xi=0 True
+min U coeff on surface +1 = 0.0 count of -1: 225
+J2 Bernstein min 0.0 bad elements []
+volume defect 9.6054114e-17 best slope (240.18350601517685, (39, 12)) |eps| 3.999e-19
+coefficients with slope ~171.12: [((38, 12), 171.1239)]
+|eps| for the coefficient (38,15,12) 5.613e-19
+elements 22 7 7
+PASS
